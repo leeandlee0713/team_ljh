@@ -1,3 +1,4 @@
+import { reviewFlags } from './core.mjs';
 import {
   blank,
   speakerMode,
@@ -221,7 +222,7 @@ function discussion(r) {
  <h1>${esc(r.title)}</h1><p class="context lines">${esc(r.context)}</p>${r.principles?.length ? '<details class="context"><summary>참고한 게임모델 원칙</summary>' + r.principles.map((t) => '<p>' + esc(t) + '</p>').join('') + '</details>' : ''}
  <div class="split"><section class="panel feed">
  <div class="row heading"><h2>코치진 대화</h2>${portraits(r.crew)}</div>
- ${r.turns.map((t) => `<div class="turn">${t.by === -1 ? '<span class="boss">' + I('UserRound') + '</span>' : face(t.by, 42)}<div><b>${esc(byid(t.by)?.name || '감독')}</b><small>${esc(byid(t.by)?.role || '질문')} · ${esc(t.source)}</small><p class="lines">${esc(t.text)}</p></div></div>`).join('')}
+ ${r.turns.map((t) => `<div class="turn">${t.by === -1 ? '<span class="boss">' + I('UserRound') + '</span>' : face(t.by, 42)}<div><b>${esc(byid(t.by)?.name || '감독')}</b><small>${esc(byid(t.by)?.role || '질문')} · ${esc(t.source)}</small><p class="lines">${esc(t.text)}</p>${t.by !== -1 && reviewFlags(r, t.text) ? '<small class="flag">' + reviewFlags(r, t.text) + '</small>' : ''}</div></div>`).join('')}
  ${r.turns.length || busy ? '' : '<p class="empty">첫 의견을 기다리고 있습니다.</p>'}
  ${busy ? `<div class="working"><span></span><b id="progress">${esc(active.status)}</b>${bt('stop', '중단', 'btn')}</div>` : ''}
  ${
@@ -234,6 +235,7 @@ function discussion(r) {
  }
  </section>
  <aside class="panel summary"><div class="row heading"><h2>회의 정리</h2>${sample ? '' : bt('notes', I('Pencil', 16) + ' 편집', 'more')}</div>
+ ${!sample && r.notes.some(Boolean) ? '<p class="hint">AI의 제안입니다. 반례와 실제 경기 근거를 확인한 뒤 채택하세요.</p>' : ''}
  ${r.notes.some(Boolean) ? `<dl>${dl(r.notes)}</dl>` : '<p class="hint">토론을 마치면 쟁점과 적용 조건을 정리합니다. 채택 여부는 감독이 결정합니다.</p>'}
  ${
    sample

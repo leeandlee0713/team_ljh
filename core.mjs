@@ -218,3 +218,22 @@ export function valid(d) {
     return false;
   }
 }
+
+export function reviewFlags(r, text) {
+  const reference = [
+    r.title,
+    r.context,
+    r.style,
+    ...(r.principles || []),
+    ...r.turns.filter((t) => t.by === -1).map((t) => t.text),
+  ]
+    .join(' ')
+    .replace(/\s/g, '');
+  const numbers = text.match(/\d+(?:\.\d+)?\s*(?:분|초|미터|m\b|%)/gi) || [];
+  const flags = [];
+  if (numbers.some((n) => !reference.includes(n.replace(/\s/g, ''))))
+    flags.push('입력에 없던 수치입니다. 기준과 출처를 확인하세요.');
+  if (/보장|무조건|반드시|틀림없이|확실히 승리/.test(text))
+    flags.push('단정적인 의견입니다. 성립하지 않는 상황도 검토하세요.');
+  return flags.join(' ');
+}

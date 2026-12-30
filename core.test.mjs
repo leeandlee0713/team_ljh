@@ -1,3 +1,4 @@
+import { reviewFlags } from './core.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { speakerMode, blank, createRoom, valid, prompt, parseNotes, labels, savePage } from './core.mjs';
@@ -68,4 +69,11 @@ test('mixed mode alternates separate model engines and the chair consolidates no
     ['codex', 'browser', 'codex', 'browser'],
   );
   assert.equal(speakerMode(room, undefined), 'codex');
+});
+
+test('distinguishes new numerical claims from supplied timing and flags guarantees', () => {
+  const r = createRoom(blank(), '재압박', 1, '공을 잃은 3초 뒤', 'browser');
+  assert.equal(reviewFlags(r, '3 초 뒤 확인합니다.'), '');
+  assert.match(reviewFlags(r, '10초 안에 끝냅니다.'), /수치/);
+  assert.match(reviewFlags(r, '승리를 보장합니다.'), /단정/);
 });

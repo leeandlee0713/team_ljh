@@ -66,7 +66,7 @@ const cues = [
     '상대 공격수 한 명이 골키퍼로 뛰어나오는 상황과 기다리는 상황 비교',
   ],
   [
-    '공을 뺏은 상대가 등졌을 때만 가까운 선수가 달려들고 동료는 중앙 통로를 먼저 막기',
+    '상대가 자기 골문 쪽을 보고 공을 받으면 가까운 선수가 압박하고 다음 선수는 중앙 패스 차단',
     '상대가 앞을 보고 있고 중앙을 막을 동료가 늦으면 따라가지 말고 골문 쪽으로 복귀',
     '공을 빼앗은 상대의 첫 터치 방향과 우리 수비수 뒤에서 뛰는 선수 확인',
     '공을 잃은 직후와 3초 뒤를 비교해 상대가 중앙을 통과하기 전에 두 번째 수비수가 도착했는지 확인',
@@ -98,10 +98,19 @@ const cues = [
 ];
 function compact(r, who, summary) {
   const history = r.turns
-    .slice(summary ? -9 : -3)
+    .slice(summary ? -9 : -1)
     .map((t) => (r.crew.find((c) => c.id === t.by)?.name || '감독') + ' — ' + t.text.slice(0, 210))
     .join('\n');
-  const question = [r.title, r.context.slice(0, 330), r.style.slice(0, 170), ...(r.principles || [])]
+  const question = [
+    r.title,
+    r.turns
+      .filter((t) => t.by === -1)
+      .at(-1)
+      ?.text.slice(0, 300),
+    r.context.slice(0, 330),
+    r.style.slice(0, 170),
+    ...(r.principles || []),
+  ]
     .filter(Boolean)
     .join('\n');
   if (summary)
@@ -112,17 +121,31 @@ function compact(r, who, summary) {
         question +
         '\n' +
         history +
-        '\n대화 내용을 아래 다섯 줄로 요약하세요. 각 줄의 | 뒤에만 한 문장을 쓰세요. 제목이나 표는 쓰지 마세요.\n핵심 원칙|\n적용 신호|\n구체적인 행동|\n반론과 예외|\n현장에서 확인할 질문|',
+        '\n토론을 한국어 JSON 객체로 요약하세요. 각 값은 간단한 한 문장입니다. 필드 이름은 핵심 원칙, 적용 신호, 구체적인 행동, 반론과 예외, 현장에서 확인할 질문입니다.',
     };
   const coach = r.crew.find((c) => c.id === who),
     end = r.crew[0].id === who && history && r.turns.at(-1).by !== -1;
   const task = end
-    ? '두 의견을 종합해 어떤 경우에 다른 선택을 할지 결정해 주세요.'
+    ? '논의를 마치면서 어떤 경우에 다른 선택을 할지 결정해 주세요.'
     : history
       ? '앞선 의견을 보완하거나 반박해 주세요.'
       : '선수 한 명이 해야 할 행동과 그 이유를 말하세요.';
-  const idea = cues[r.phase][who];
+  const related = [
+    /빌드업|압박|투톱|후방|전진|전개/,
+    /압박|잃|탈취|역습|전환/,
+    /풀백|측면|윙어|커버/,
+    /전환|전진|되찾|탈취|패스/,
+    /코너|세트피스/,
+    /유소년|지도|수업|코칭/,
+  ];
+  const idea = related[r.phase].test(r.title) ? cues[r.phase][who] : null;
   return {
+    previous: r.turns.slice(-3).map((t) => t.text.slice(0, 360)),
+    retry:
+      question +
+      '\n이 상황에서 ' +
+      (idea || coach.lens) +
+      '에 관해 전과 다른 구체적인 행동을 한 문장으로 제안하세요.',
     system:
       '당신은 축구팀의 ' +
       coach.role +
