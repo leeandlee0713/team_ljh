@@ -1,0 +1,37 @@
+<svg viewBox="0 0 560 355" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path stroke="#bcd7ff" opacity=".13" d="M0 24V0H24"/></pattern>
+ <linearGradient id="field" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#538dff" stop-opacity=".1"/><stop offset=".65" stop-color="#397cff" stop-opacity=".6"/><stop offset="1" stop-color="#3777ff" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="ivory" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c5daff"/></linearGradient>
+ <linearGradient id="lime" x2=".6" y2="1"><stop stop-color="#f3ff99"/><stop offset="1" stop-color="#bbfa43"/></linearGradient>
+ <linearGradient id="navy" x2=".6" y2="1"><stop stop-color="#294aa9"/><stop offset="1" stop-color="#102569"/></linearGradient>
+ <filter id="shadow" x="-100%" y="-100%" width="320%" height="320%"><feDropShadow dx="4" dy="11" stdDeviation="6" flood-color="#001240" flood-opacity=".64"/></filter>
+ <filter id="glow" x="-100%" y="-100%" width="320%" height="320%"><feGaussianBlur stdDeviation="12"/></filter>
+ <g id="token" filter="url(#shadow)"><circle cy="5" r="20" fill="#8399c8"/><circle r="20" fill="url(#ivory)" stroke="white" stroke-width="1.4"/><circle r="16" stroke="#9eb7da" stroke-opacity=".65"/></g>
+ <g id="dark" filter="url(#shadow)"><circle cy="4" r="15" fill="#081a52"/><circle r="15" fill="url(#navy)" stroke="#71a0ff"/><path d="m-4-4 8 8m0-8-8 8" stroke="#a0bcff" stroke-width="2.6" stroke-linecap="round"/></g>
+ <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 11 6 1 11 4 6Z" fill="#d5ff59"/></marker>
+ <marker id="white" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 10 6 2 11" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/></marker>
+</defs>
+<g transform="matrix(.94 .22 -.46 .8 110 -118)">
+ <rect x="-90" y="-70" width="930" height="780" fill="url(#mesh)"/>
+ <g stroke="#cfe2ff" stroke-width="2" stroke-opacity=".39">
+ <rect x="92" y="35" width="502" height="660" fill="url(#field)"/>
+ <path d="M197 35V161H489V35M275 35V85H411V35M314 35V17H372V35M92 365H594M290 161A67 67 0 0 0 396 161"/>
+ <circle cx="343" cy="365" r="67"/><circle cx="343" cy="365" r="3" fill="#bdd7ff"/><circle cx="343" cy="121" r="3" fill="#bdd7ff"/>
+ </g>
+ <path d="M224 345 390 287 490 181 296 174Z" stroke="white" stroke-dasharray="5 7" stroke-opacity=".54" fill="#c5dfff" fill-opacity=".09"/>
+ <g stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" marker-end="url(#white)">
+ <path d="M247 338 359 298"/><path d="M225 313Q215 205 268 147"/><path d="M483 151Q456 83 383 73"/></g>
+ <g stroke="#d5ff59" stroke-width="4" stroke-linecap="round" marker-end="url(#arr)">
+ <path d="M371 263Q320 213 340 119"/><path d="M415 271 473 207"/>
+ </g>
+ <use href="#dark" x="230" y="192"/><use href="#dark" x="386" y="168"/><use href="#dark" x="293" y="261"/><use href="#dark" x="486" y="302"/><use href="#dark" x="167" y="284"/>
+ <use href="#token" x="224" y="345"/><use href="#token" x="296" y="174"/><use href="#token" x="490" y="181"/>
+ <g transform="translate(390 287)">
+ <circle r="36" fill="#daff50" filter="url(#glow)" opacity=".35"/>
+ <circle r="44" stroke="#e9ff88" stroke-opacity=".5" stroke-width="1.5"/><circle r="34" stroke="#dbff5c" stroke-width="2"/>
+ <g filter="url(#shadow)"><circle cy="6" r="24" fill="#7aa52c"/><circle r="24" fill="url(#lime)" stroke="#f4ffaa" stroke-width="2"/><circle r="19" stroke="#86b429" stroke-opacity=".7"/></g></g>
+ <g text-anchor="middle" font-size="22" font-weight="bold" font-family="Arial,sans-serif" fill="#0a2252">
+ <text x="224" y="353">6</text><text x="296" y="182">9</text><text x="490" y="189">7</text><text x="390" y="295">8</text>
+ </g></g>
+</svg>
